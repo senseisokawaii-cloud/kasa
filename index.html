@@ -109,8 +109,10 @@
   let calisiyor = false;
   const elFoto = document.getElementById("foto"), kutu = document.getElementById("kutu"), elIsim = document.getElementById("isim"), elNe = document.getElementById("ne");
   let suAn = null, zaman = null;
-  function ekle(isim, ne, renk, foto){
-    sira.push({ isim, ne, renk, foto: foto || "" });
+  // Yuksek jetonlu hediyeler ekranda daha uzun kalir
+  const SURE = { arti5: 4500, eksi5: 4500, donut: 4000 };
+  function ekle(isim, ne, renk, foto, tur){
+    sira.push({ isim, ne, renk, foto: foto || "", tur });
     while (sira.length > 12) sira.shift();
     if (!calisiyor) goster();
   }
@@ -121,7 +123,7 @@
       suAn.n += n;
       [elNe.textContent] = yazi(tur, suAn.n);
       kutu.classList.remove("artti"); void kutu.offsetWidth; kutu.classList.add("artti");
-      clearTimeout(zaman); zaman = setTimeout(goster, 2000);
+      clearTimeout(zaman); zaman = setTimeout(goster, SURE[tur] || 2000);
       return;
     }
     const bekleyen = sira.find(x => x.anahtar === anahtar);
@@ -144,7 +146,7 @@
     let fn = 44; elNe.style.fontSize = fn + "px";
     while (elNe.scrollWidth > elNe.clientWidth && fn > 28) { fn -= 2; elNe.style.fontSize = fn + "px"; }
     kutu.classList.remove("acik"); void kutu.offsetWidth; kutu.classList.add("acik");
-    const sure = sira.length >= 3 ? 1200 : 2000;
+    const sure = SURE[b.tur] ? (sira.length >= 3 ? 3000 : SURE[b.tur]) : (sira.length >= 3 ? 1200 : 2000);
     zaman = setTimeout(goster, sure);
   }
 
@@ -160,7 +162,7 @@
     if (simdi - sonDonut < 2000) return;
     sonDonut = simdi;
     oklar = !oklar;
-    ekle(ad(d), oklar ? "hediye ile yumrukları AÇTI" : "hediye ile yumrukları KAPATTI", oklar ? YESIL : KIRMIZI, fotoOf(d));
+    ekle(ad(d), oklar ? "hediye ile yumrukları AÇTI" : "hediye ile yumrukları KAPATTI", oklar ? YESIL : KIRMIZI, fotoOf(d), "donut");
   }
 
   // Hediye: kombo bitince tek bildirim
