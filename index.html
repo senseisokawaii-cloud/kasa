@@ -13,9 +13,14 @@
   body.onizleme{background:#3a4a5c;overflow:auto}
   .kap{position:relative;overflow:hidden;margin:0 auto}
   .sahne{width:900px;height:230px;transform-origin:0 0;display:flex;align-items:center;justify-content:center}
-  .kutu{max-width:880px;padding:18px 34px 20px;border-radius:26px;background:rgba(0,0,0,.62);text-align:center;opacity:0;transform:translateY(18px) scale(.94);transition:opacity .22s ease,transform .28s cubic-bezier(.2,1.5,.4,1)}
+  .kutu{max-width:890px;display:flex;align-items:center;gap:22px;padding:16px 30px 16px 18px;border-radius:26px;background:rgba(0,0,0,.62);text-align:left;opacity:0;transform:translateY(18px) scale(.94);transition:opacity .22s ease,transform .28s cubic-bezier(.2,1.5,.4,1)}
   .kutu.acik{opacity:1;transform:none}
-  .isim{font-size:66px;font-weight:900;line-height:1.05;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:812px;
+  .kutu.artti .ne{animation:artti .3s ease}
+  @keyframes artti{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+  .foto{flex:none;width:132px;height:132px;border-radius:50%;border:5px solid #fff;background:#3b4252 center/cover no-repeat;box-shadow:0 4px 0 #000}
+  .foto.yok{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='8.5' r='4.2' fill='%23cfd6e4'/><path d='M3.5 22c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z' fill='%23cfd6e4'/></svg>");background-size:70%}
+  .yazilar{min-width:0}
+  .isim{font-size:66px;font-weight:900;line-height:1.05;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:680px;
         text-shadow:0 4px 0 #000,3px 0 0 #000,-3px 0 0 #000,0 -3px 0 #000}
   .ne{margin-top:8px;font-size:44px;font-weight:700;line-height:1.1;white-space:nowrap;
       text-shadow:0 3px 0 #000,2px 0 0 #000,-2px 0 0 #000,0 -2px 0 #000}
@@ -35,7 +40,7 @@
 </head>
 <body>
 <div class="kap" id="kap"><div class="sahne" id="sahne">
-  <div class="kutu" id="kutu" role="status" aria-live="polite"><div class="isim" id="isim"></div><div class="ne" id="ne"></div></div>
+  <div class="kutu" id="kutu" role="status" aria-live="polite"><div class="foto yok" id="foto" aria-hidden="true"></div><div class="yazilar"><div class="isim" id="isim"></div><div class="ne" id="ne"></div></div></div>
 </div></div>
 
 <section class="panel" aria-label="Test paneli">
@@ -56,7 +61,6 @@
     <button data-h="Hand Hearts" data-j="100">Elle Kalp (+5)</button>
     <button data-h="Little Crown" data-j="99">Little Crown (−5)</button>
     <button data-h="Doughnut" data-j="30">Donut</button>
-    <button data-h="Heart Me" data-j="1">Beni Sev</button>
   </div>
 </section>
 
@@ -93,8 +97,7 @@
       case "eksi1":  return ["hediye ile " + n + " level düşürdü", KIRMIZI];
       case "arti5":  return ["hediye ile +" + (5 * n) + " level verdi", YESIL];
       case "eksi5":  return ["hediye ile " + (5 * n) + " level düşürdü", KIRMIZI];
-      case "donut":  return ["hediye ile yumrukları aç/kapa yaptı", "#B9C2FF"];
-      case "hayran": return ["hayran kulübüne katıldı ❤", "#FF8FC8"];
+      case "kapali": return ["hediye attı (yumruklar kapalı)", "#B5B5B5"];
     }
     return ["hediye attı", PEMBE];
   }
@@ -102,34 +105,69 @@
   // ---- Sira: her bildirim 2 sn, sira uzunsa 1.2 sn; cok uzarsa eskiler atlanir ----
   const sira = [];
   let calisiyor = false;
-  const kutu = document.getElementById("kutu"), elIsim = document.getElementById("isim"), elNe = document.getElementById("ne");
-  function ekle(isim, ne, renk){
-    sira.push({ isim, ne, renk });
+  const elFoto = document.getElementById("foto"), kutu = document.getElementById("kutu"), elIsim = document.getElementById("isim"), elNe = document.getElementById("ne");
+  let suAn = null, zaman = null;
+  function ekle(isim, ne, renk, foto){
+    sira.push({ isim, ne, renk, foto: foto || "" });
+    while (sira.length > 12) sira.shift();
+    if (!calisiyor) goster();
+  }
+  // Ayni kisi ayni hediyeyi arka arkaya atarsa TEK bildirimde toplanir (+5 +5 +5 +5 = +20)
+  function ekleHediye(d, tur, n){
+    const anahtar = idOf(d) + ":" + tur;
+    if (suAn && suAn.anahtar === anahtar) {
+      suAn.n += n;
+      [elNe.textContent] = yazi(tur, suAn.n);
+      kutu.classList.remove("artti"); void kutu.offsetWidth; kutu.classList.add("artti");
+      clearTimeout(zaman); zaman = setTimeout(goster, 2000);
+      return;
+    }
+    const bekleyen = sira.find(x => x.anahtar === anahtar);
+    if (bekleyen) { bekleyen.n += n; [bekleyen.ne] = yazi(tur, bekleyen.n); return; }
+    const [ne, renk] = yazi(tur, n);
+    sira.push({ isim: ad(d), ne, renk, foto: fotoOf(d), anahtar, tur, n });
     while (sira.length > 12) sira.shift();
     if (!calisiyor) goster();
   }
   function goster(){
     const b = sira.shift();
+    suAn = b || null;
     if (!b) { calisiyor = false; kutu.classList.remove("acik"); return; }
     calisiyor = true;
     elIsim.textContent = b.isim; elNe.textContent = b.ne; elNe.style.color = b.renk;
+    elFoto.classList.add("yok"); elFoto.style.backgroundImage = "";
+    if (b.foto) { const im = new Image(); const u = b.foto; im.onload = () => { if (elIsim.textContent === b.isim) { elFoto.style.backgroundImage = 'url("' + u.replace(/"/g, "%22") + '")'; elFoto.classList.remove("yok"); } }; im.src = u; }
     let fs = 66; elIsim.style.fontSize = fs + "px";
     while (elIsim.scrollWidth > elIsim.clientWidth && fs > 40) { fs -= 3; elIsim.style.fontSize = fs + "px"; }
     kutu.classList.remove("acik"); void kutu.offsetWidth; kutu.classList.add("acik");
     const sure = sira.length >= 3 ? 1200 : 2000;
-    setTimeout(goster, sure);
+    zaman = setTimeout(goster, sure);
   }
 
   function ad(d){ return (d && (d.nickname || d.uniqueId)) || "?"; }
+  function fotoOf(d){ return (d && (d.profilePictureUrl || (d.userDetails && d.userDetails.profilePictureUrls && d.userDetails.profilePictureUrls[0]))) || ""; }
   function idOf(d){ return (d && (d.uniqueId || d.userId || d.nickname)) || "?"; }
+
+  // Yumruklar acik mi? Oyundaki gibi: her Donut acar/kapatir (2 sn icinde ikincisi sayilmaz).
+  // Sayfa acildiginda ACIK kabul edilir: yayina yumruklar acikken basla.
+  let oklar = true, sonDonut = 0;
+  function donut(d){
+    const simdi = Date.now();
+    if (simdi - sonDonut < 2000) return;
+    sonDonut = simdi;
+    oklar = !oklar;
+    ekle(ad(d), oklar ? "hediye ile yumrukları AÇTI" : "hediye ile yumrukları KAPATTI", oklar ? YESIL : KIRMIZI, fotoOf(d));
+  }
 
   // Hediye: kombo bitince tek bildirim
   function hediye(d){
     if (Number(d.giftType) === 1 && !d.repeatEnd) return;
     const n = Math.max(1, Math.min(100, Number(d.repeatCount) || 1));
     const tur = turBul(d.giftName, Number(d.diamondCount));
-    const [ne, renk] = yazi(tur, n);
-    ekle(ad(d), ne, renk);
+    if (tur === "donut") return donut(d);
+    if (tur === "hayran") return; // Beni Sev oyunun icinde gosteriliyor
+    if (tur === "yumruk" && !oklar) return ekleHediye(d, "kapali", n);
+    ekleHediye(d, tur, n);
   }
   // Begeni: kisi basi 100 begenide 1 yumruk, 8 sn bekleme (bekleme icindekiler silinir)
   const beg = {};
@@ -141,9 +179,10 @@
     const simdi = Date.now();
     if (simdi - k.son < BEGENI_BEKLE_MS) { k.say = 0; return; }
     k.son = simdi; k.say = 0;
-    ekle(ad(d), "beğeni ile yumruk attı", GRI);
+    if (!oklar) return;
+    ekle(ad(d), "beğeni ile yumruk attı", GRI, fotoOf(d));
   }
-  function takip(d){ ekle(ad(d), "takip ile yumruk attı", GRI); }
+  function takip(d){ ekle(ad(d), oklar ? "takip ile yumruk attı" : "takip etti (yumruklar kapalı)", oklar ? GRI : "#B5B5B5", fotoOf(d)); }
 
   // ---- Olcek ----
   const sahne = document.getElementById("sahne"), kap = document.getElementById("kap");
