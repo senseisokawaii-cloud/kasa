@@ -22,7 +22,7 @@
   .yazilar{min-width:0}
   .isim{font-size:66px;font-weight:900;line-height:1.05;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:680px;
         text-shadow:0 4px 0 #000,3px 0 0 #000,-3px 0 0 #000,0 -3px 0 #000}
-  .ne{margin-top:8px;font-size:44px;font-weight:700;line-height:1.1;white-space:nowrap;
+  .ne{margin-top:8px;max-width:680px;overflow:hidden;font-size:44px;font-weight:700;line-height:1.1;white-space:nowrap;
       text-shadow:0 3px 0 #000,2px 0 0 #000,-2px 0 0 #000,0 -2px 0 #000}
 
   .panel{max-width:900px;margin:20px auto;padding:16px;border-radius:14px;background:#11141c;border:1px solid #2b3145;font-size:15px;color:#e6e8f0}
@@ -55,11 +55,11 @@
     <button data-t="follow">Takip</button>
     <button data-h="Rose" data-j="1">Gül</button>
     <button data-h="Rose" data-j="1" data-a="5">5 Gül</button>
-    <button data-h="Teddy Bear" data-j="10">Ayıcık (TNT)</button>
+    <button data-h="Friendship Necklace" data-j="10">Dostluk Kolyesi (DEV TNT)</button>
     <button data-h="Finger Heart" data-j="5">Kore Kalbi (+1)</button>
     <button data-h="Blue Bead" data-j="5">Nazar (−1)</button>
-    <button data-h="Hand Hearts" data-j="100">Elle Kalp (+5)</button>
-    <button data-h="Little Crown" data-j="99">Little Crown (−5)</button>
+    <button data-h="Hand Hearts" data-j="100">Elle Kalp (melek)</button>
+    <button data-h="Hat and Mustache" data-j="99">Şapka ve Bıyık (lanet)</button>
     <button data-h="Doughnut" data-j="30">Donut</button>
   </div>
 </section>
@@ -74,11 +74,12 @@
   const T = (a) => a.map(x => x.toLowerCase());
   const TUR = [
     ["hayran", T(["Heart Me", "Beni Sev"])],
+    ["devtnt", T(["Friendship Necklace", "Dostluk Kolyesi"])],
     ["tnt", T(["Teddy Bear", "Ayıcık", "Oyuncak Ayı", "Ayı"])],
     ["arti1", T(["Finger Heart", "Kore Kalbi", "Parmak Kalp", "Perfume", "Parfüm", "Parfum"])],
     ["eksi1", T(["Blue Bead", "Nazar Boncuğu", "Nazar Boncugu", "Bouquet", "Buket", "Rose Bouquet", "Flower Bouquet", "Çiçek Buketi"])],
     ["arti5", T(["Hand Hearts", "Hand Heart", "Elle Kalp", "Ellerle Kalp", "El Kalbi"])],
-    ["eksi5", T(["Little Crown", "Küçük Taç", "Kucuk Tac"])],
+    ["eksi5", T(["Little Crown", "Küçük Taç", "Kucuk Tac", "Hat and Mustache", "Hat & Mustache", "Şapka ve Bıyık", "Sapka ve Biyik"])],
     ["donut", T(["Doughnut", "Donut", "Çörek", "Halka Tatlı", "Simit"])]
   ];
   function turBul(ad, jeton){
@@ -93,10 +94,11 @@
     switch (tur) {
       case "yumruk": return [n > 1 ? "hediye ile " + n + " yumruk attı" : "hediye ile yumruk attı", PEMBE];
       case "tnt":    return [n > 1 ? "hediye ile " + n + " TNT patlattı" : "hediye ile TNT patlattı", TURUNCU];
+      case "devtnt": return [n > 1 ? "💣 " + n + " DEV TNT patlattı" : "💣 DEV TNT patlattı", "#FF6A3A"];
       case "arti1":  return ["hediye ile +" + n + " level verdi", YESIL];
       case "eksi1":  return ["hediye ile " + n + " level düşürdü", KIRMIZI];
-      case "arti5":  return ["hediye ile +" + (5 * n) + " level verdi", YESIL];
-      case "eksi5":  return ["hediye ile " + (5 * n) + " level düşürdü", KIRMIZI];
+      case "arti5":  return ["😇 MELEK geldi: +" + (5 * n) + " level", "#FFFFFF"];
+      case "eksi5":  return ["👑 LANET attı: " + (5 * n) + " level geri", "#E59CFF"];
       case "kapali": return ["hediye attı (yumruklar kapalı)", "#B5B5B5"];
     }
     return ["hediye attı", PEMBE];
@@ -139,6 +141,8 @@
     if (b.foto) { const im = new Image(); const u = b.foto; im.onload = () => { if (elIsim.textContent === b.isim) { elFoto.style.backgroundImage = 'url("' + u.replace(/"/g, "%22") + '")'; elFoto.classList.remove("yok"); } }; im.src = u; }
     let fs = 66; elIsim.style.fontSize = fs + "px";
     while (elIsim.scrollWidth > elIsim.clientWidth && fs > 40) { fs -= 3; elIsim.style.fontSize = fs + "px"; }
+    let fn = 44; elNe.style.fontSize = fn + "px";
+    while (elNe.scrollWidth > elNe.clientWidth && fn > 28) { fn -= 2; elNe.style.fontSize = fn + "px"; }
     kutu.classList.remove("acik"); void kutu.offsetWidth; kutu.classList.add("acik");
     const sure = sira.length >= 3 ? 1200 : 2000;
     zaman = setTimeout(goster, sure);
