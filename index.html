@@ -3,156 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hayran Sürprizi</title>
+<title>Parkur Bildirim</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;900&display=swap" rel="stylesheet">
 <style>
-  /* Yayin modu (?yayin): arka plan seffaf, sadece kasa acilinca gorunur */
   *{box-sizing:border-box}
   html,body{margin:0;background:transparent;color:#fff;font-family:"Rubik","Segoe UI",system-ui,Arial,sans-serif;overflow:hidden}
-  body.onizleme{background:#1a1d24;overflow:auto}
+  body.onizleme{background:#3a4a5c;overflow:auto}
   .kap{position:relative;overflow:hidden;margin:0 auto}
-  .sahne{width:960px;height:420px;transform-origin:0 0;display:flex;align-items:center;justify-content:center}
-  .kasa{width:960px;padding:22px 0 18px;border-radius:28px;background:rgba(6,7,12,.94);border:3px solid rgba(255,143,200,.5);box-shadow:0 0 40px rgba(255,80,170,.35);display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;transform:scale(.85);transition:opacity .3s,transform .35s cubic-bezier(.2,1.4,.4,1)}
-  .kasa.acik{opacity:1;transform:scale(1)}
-  .ust{font-size:34px;font-weight:800;color:#FFD6EC;text-shadow:0 3px 0 #000;text-align:center;max-width:900px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .ust b{color:#fff}
-  .serit{position:relative;width:900px;height:190px;overflow:hidden;border-radius:18px;background:#0b0d14;border:3px solid rgba(255,255,255,.12)}
-  .serit::before,.serit::after{content:"";position:absolute;top:0;bottom:0;width:130px;z-index:2;pointer-events:none}
-  .serit::before{left:0;background:linear-gradient(90deg,#0b0d14,transparent)}
-  .serit::after{right:0;background:linear-gradient(270deg,#0b0d14,transparent)}
-  .isaret{position:absolute;left:50%;top:-4px;bottom:-4px;width:4px;margin-left:-2px;background:#FFD24A;z-index:3}
-  .isaret::before,.isaret::after{content:"";position:absolute;left:50%;margin-left:-11px;border:11px solid transparent}
-  .isaret::before{top:0;border-top-color:#FFD24A}
-  .isaret::after{bottom:0;border-bottom-color:#FFD24A}
-  .kartlar{position:absolute;left:0;top:15px;display:flex;gap:12px}
-  .kart{flex:none;width:160px;height:160px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,#1d2232,#12151f);border-bottom:9px solid var(--r)}
-  .kart .ik{font-size:56px;line-height:1;font-weight:900;color:var(--r);text-shadow:0 3px 0 #000}
-  .kart .et{font-size:21px;font-weight:800;color:#fff;text-shadow:0 2px 0 #000}
-  .kart.kazanan{animation:kazan .5s ease 3;box-shadow:0 0 0 5px var(--r)}
-  @keyframes kazan{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-  .sonuc{font-size:40px;font-weight:900;min-height:46px;text-shadow:0 3px 0 #000}
+  .sahne{width:900px;height:230px;transform-origin:0 0;display:flex;align-items:center;justify-content:center}
+  .kutu{max-width:880px;padding:18px 34px 20px;border-radius:26px;background:rgba(0,0,0,.62);text-align:center;opacity:0;transform:translateY(18px) scale(.94);transition:opacity .22s ease,transform .28s cubic-bezier(.2,1.5,.4,1)}
+  .kutu.acik{opacity:1;transform:none}
+  .isim{font-size:66px;font-weight:900;line-height:1.05;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:812px;
+        text-shadow:0 4px 0 #000,3px 0 0 #000,-3px 0 0 #000,0 -3px 0 #000}
+  .ne{margin-top:8px;font-size:44px;font-weight:700;line-height:1.1;white-space:nowrap;
+      text-shadow:0 3px 0 #000,2px 0 0 #000,-2px 0 0 #000,0 -2px 0 #000}
 
-  .panel{max-width:960px;margin:20px auto;padding:16px;border-radius:14px;background:#11141c;border:1px solid #2b3145;font-size:15px;color:#e6e8f0}
+  .panel{max-width:900px;margin:20px auto;padding:16px;border-radius:14px;background:#11141c;border:1px solid #2b3145;font-size:15px;color:#e6e8f0}
   body.yayin .panel{display:none}
   .panel h2{margin:0 0 8px;font-size:18px}
   .panel p{margin:0 0 12px;color:#a8aec2;font-size:13px}
   .grup{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
-  .panel input{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid #39405a;background:#0f121a;color:#fff}
-  .panel button{font:inherit;font-weight:700;padding:10px 14px;border-radius:10px;border:0;cursor:pointer;color:#111;min-height:44px}
+  .panel input{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid #39405a;background:#0f121a;color:#fff;min-height:44px}
+  .panel button{font:inherit;font-weight:700;padding:10px 14px;border-radius:10px;border:0;cursor:pointer;color:#111;background:#c9cede;min-height:44px}
   .durum{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:6px 12px;border-radius:99px;background:#0f121a;border:1px solid #39405a;margin-bottom:12px}
   .durum i{width:10px;height:10px;border-radius:50%;background:#f44;display:inline-block}
   .durum.bagli i{background:#3f6}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @media (prefers-reduced-motion:reduce){.kutu{transition:opacity .2s}}
 </style>
 </head>
 <body>
 <div class="kap" id="kap"><div class="sahne" id="sahne">
-  <div class="kasa" id="kasa" aria-live="polite">
-    <div class="ust" id="kasaUst"></div>
-    <div class="serit"><div class="isaret"></div><div class="kartlar" id="kartlar"></div></div>
-    <div class="sonuc" id="kasaSonuc"></div>
-  </div>
+  <div class="kutu" id="kutu" role="status" aria-live="polite"><div class="isim" id="isim"></div><div class="ne" id="ne"></div></div>
 </div></div>
 
 <section class="panel" aria-label="Test paneli">
-  <h2>Hayran Sürprizi – test paneli</h2>
-  <div class="durum" id="durum" role="status"><i></i><span>TikFinity'ye bağlanıyor…</span></div>
-  <p>Yayında adresin sonuna <b>?yayin</b> ekle: arka plan şeffaf olur, panel gizlenir. Kasa sadece hayran kulübüne <b>ilk kez</b> katılan kişide açılır.</p>
+  <h2>Parkur bildirimleri – test paneli</h2>
+  <div class="durum" id="durum"><i></i><span>TikFinity'ye bağlanıyor…</span></div>
+  <p>Yayında adresin sonuna <b>?yayin</b> ekle: arka plan şeffaf olur, bu panel gizlenir.</p>
   <div class="grup">
-    <label for="isim">Test ismi</label>
-    <input id="isim" value="test_hayran">
-    <button id="dene" style="background:#ff8fc8">Kasayı aç (Beni Sev)</button>
-    <button id="mcTest" style="background:#c9cede">Minecraft bağlantı testi</button>
-    <button id="sifirla" style="background:#ff6b6b">Hayran listesini sıfırla</button>
+    <label for="tIsim">İsim</label><input id="tIsim" value="ahmet123">
+  </div>
+  <div class="grup">
+    <button data-t="like">100 beğeni</button>
+    <button data-t="follow">Takip</button>
+    <button data-h="Rose" data-j="1">Gül</button>
+    <button data-h="Rose" data-j="1" data-a="5">5 Gül</button>
+    <button data-h="Teddy Bear" data-j="10">Ayıcık (TNT)</button>
+    <button data-h="Finger Heart" data-j="5">Kore Kalbi (+1)</button>
+    <button data-h="Blue Bead" data-j="5">Nazar (−1)</button>
+    <button data-h="Hand Hearts" data-j="100">Elle Kalp (+5)</button>
+    <button data-h="Little Crown" data-j="99">Little Crown (−5)</button>
+    <button data-h="Doughnut" data-j="30">Donut</button>
+    <button data-h="Heart Me" data-j="1">Beni Sev</button>
   </div>
 </section>
 
 <script>
 {
-  const params = new URLSearchParams(location.search);
-  const yayin = params.has("yayin");
+  const yayin = new URLSearchParams(location.search).has("yayin");
   document.body.classList.add(yayin ? "yayin" : "onizleme");
 
-  // ---- Etkiler ve ihtimaller (w = agirlik) ----
-  const SANS = [
-    { ik: "+5", ad: "+5 LEVEL", r: "#FFD24A", f: "arti5", w: 6 },
-    { ik: "+1", ad: "+1 LEVEL", r: "#5EE08A", f: "arti1", w: 18 },
-    { ik: "−1", ad: "-1 LEVEL", r: "#8FA3C0", f: "eksi1", w: 18 },
-    { ik: "−5", ad: "-5 LEVEL", r: "#FF4D4D", f: "eksi5", w: 6 },
-    { ik: "1×", ad: "YUMRUK", r: "#5AA9FF", f: "ok", w: 20 },
-    { ik: "10×", ad: "10 YUMRUK", r: "#B07CFF", f: "yumruk10", w: 16 },
-    { ik: "TNT", ad: "TNT", r: "#FF8A1F", f: "ok5", w: 16 }
+  // Datapack ile ayni kurallar
+  const BEGENI_ESIK = 100, BEGENI_BEKLE_MS = 8000;
+  const T = (a) => a.map(x => x.toLowerCase());
+  const TUR = [
+    ["hayran", T(["Heart Me", "Beni Sev"])],
+    ["tnt", T(["Teddy Bear", "Ayıcık", "Oyuncak Ayı", "Ayı"])],
+    ["arti1", T(["Finger Heart", "Kore Kalbi", "Parmak Kalp", "Perfume", "Parfüm", "Parfum"])],
+    ["eksi1", T(["Blue Bead", "Nazar Boncuğu", "Nazar Boncugu", "Bouquet", "Buket", "Rose Bouquet", "Flower Bouquet", "Çiçek Buketi"])],
+    ["arti5", T(["Hand Hearts", "Hand Heart", "Elle Kalp", "Ellerle Kalp", "El Kalbi"])],
+    ["eksi5", T(["Little Crown", "Küçük Taç", "Kucuk Tac"])],
+    ["donut", T(["Doughnut", "Donut", "Çörek", "Halka Tatlı", "Simit"])]
   ];
-  const KAYMA_MS = 3500, SONUC_MS = 2500;
-  const HAYRAN = ["heart me", "beni sev"];
-  const MC = "http://127.0.0.1:4567/v1/server/exec";
-
-  function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-  function mcKomut(cmd){
-    try { fetch(MC, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "command=" + encodeURIComponent(cmd) }).catch(() => {}); } catch (e) {}
+  function turBul(ad, jeton){
+    ad = String(ad || "").toLowerCase().trim();
+    for (const [t, l] of TUR) if (l.includes(ad)) return t;
+    if (jeton === 10) return "tnt";
+    if (jeton === 30) return "donut";
+    return "yumruk";
   }
-  function sansSec(){
-    let t = 0; SANS.forEach(x => t += x.w);
-    let r = Math.random() * t;
-    for (const x of SANS) { r -= x.w; if (r < 0) return x; }
-    return SANS[0];
-  }
-
-  let gorulen = {};
-  try { gorulen = JSON.parse(localStorage.getItem("hayran_v1") || "{}") || {}; } catch (e) {}
-  const sira = [];
-  let mesgul = false;
-
-  function hayranGeldi(id, isim, testMi){
-    id = String(id || "");
-    if (!id) return;
-    if (!testMi) {
-      if (gorulen[id]) return;
-      gorulen[id] = Date.now();
-      try { localStorage.setItem("hayran_v1", JSON.stringify(gorulen)); } catch (e) {}
+  const PEMBE = "#FFB0D0", YESIL = "#7CF29C", KIRMIZI = "#FF7A7A", TURUNCU = "#FFA54A", GRI = "#E6E6E6";
+  function yazi(tur, n){
+    switch (tur) {
+      case "yumruk": return [n > 1 ? "hediye ile " + n + " yumruk attı" : "hediye ile yumruk attı", PEMBE];
+      case "tnt":    return [n > 1 ? "hediye ile " + n + " TNT patlattı" : "hediye ile TNT patlattı", TURUNCU];
+      case "arti1":  return ["hediye ile +" + n + " level verdi", YESIL];
+      case "eksi1":  return ["hediye ile " + n + " level düşürdü", KIRMIZI];
+      case "arti5":  return ["hediye ile +" + (5 * n) + " level verdi", YESIL];
+      case "eksi5":  return ["hediye ile " + (5 * n) + " level düşürdü", KIRMIZI];
+      case "donut":  return ["hediye ile yumrukları aç/kapa yaptı", "#B9C2FF"];
+      case "hayran": return ["hayran kulübüne katıldı ❤", "#FF8FC8"];
     }
-    sira.push({ id, isim: isim || id });
-    if (!mesgul) ac();
+    return ["hediye attı", PEMBE];
   }
 
-  function kart(x){ return '<div class="kart" style="--r:' + x.r + '"><div class="ik">' + x.ik + '</div><div class="et">' + x.ad + '</div></div>'; }
-
-  function ac(){
-    const is = sira.shift();
-    if (!is) { mesgul = false; return; }
-    mesgul = true;
-    const kazanan = sansSec(), HEDEF = 30, liste = [];
-    for (let i = 0; i < 36; i++) liste.push(i === HEDEF ? kazanan : SANS[Math.floor(Math.random() * SANS.length)]);
-    const kasa = document.getElementById("kasa"), el = document.getElementById("kartlar");
-    document.getElementById("kasaUst").innerHTML = '<b>' + esc(is.isim) + '</b> hayran kulübüne katıldı ❤';
-    const so = document.getElementById("kasaSonuc"); so.textContent = "";
-    el.style.transition = "none"; el.style.transform = "translateX(0)";
-    el.innerHTML = liste.map(kart).join("");
-    kasa.classList.add("acik");
-    const genis = 172, merkez = 450, sap = Math.round((Math.random() - .5) * 110);
-    const son = merkez - (HEDEF * genis + 80) - sap;
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      el.style.transition = "transform " + KAYMA_MS + "ms cubic-bezier(.1,.65,.15,1)";
-      el.style.transform = "translateX(" + son + "px)";
-    }));
-    setTimeout(() => {
-      el.children[HEDEF].classList.add("kazanan");
-      so.textContent = kazanan.ad + "!"; so.style.color = kazanan.r;
-      const guvenli = String(is.id).replace(/[^A-Za-z0-9._]/g, "") || "hayran";
-      mcKomut('function parkur:tt/' + kazanan.f + ' {isim:"' + guvenli + '"}');
-    }, KAYMA_MS + 150);
-    setTimeout(() => { kasa.classList.remove("acik"); setTimeout(ac, 450); }, KAYMA_MS + 150 + SONUC_MS);
+  // ---- Sira: her bildirim 2 sn, sira uzunsa 1.2 sn; cok uzarsa eskiler atlanir ----
+  const sira = [];
+  let calisiyor = false;
+  const kutu = document.getElementById("kutu"), elIsim = document.getElementById("isim"), elNe = document.getElementById("ne");
+  function ekle(isim, ne, renk){
+    sira.push({ isim, ne, renk });
+    while (sira.length > 12) sira.shift();
+    if (!calisiyor) goster();
+  }
+  function goster(){
+    const b = sira.shift();
+    if (!b) { calisiyor = false; kutu.classList.remove("acik"); return; }
+    calisiyor = true;
+    elIsim.textContent = b.isim; elNe.textContent = b.ne; elNe.style.color = b.renk;
+    let fs = 66; elIsim.style.fontSize = fs + "px";
+    while (elIsim.scrollWidth > elIsim.clientWidth && fs > 40) { fs -= 3; elIsim.style.fontSize = fs + "px"; }
+    kutu.classList.remove("acik"); void kutu.offsetWidth; kutu.classList.add("acik");
+    const sure = sira.length >= 3 ? 1200 : 2000;
+    setTimeout(goster, sure);
   }
 
-  // ---- Olcek: pencereye sigsin ----
+  function ad(d){ return (d && (d.nickname || d.uniqueId)) || "?"; }
+  function idOf(d){ return (d && (d.uniqueId || d.userId || d.nickname)) || "?"; }
+
+  // Hediye: kombo bitince tek bildirim
+  function hediye(d){
+    if (Number(d.giftType) === 1 && !d.repeatEnd) return;
+    const n = Math.max(1, Math.min(100, Number(d.repeatCount) || 1));
+    const tur = turBul(d.giftName, Number(d.diamondCount));
+    const [ne, renk] = yazi(tur, n);
+    ekle(ad(d), ne, renk);
+  }
+  // Begeni: kisi basi 100 begenide 1 yumruk, 8 sn bekleme (bekleme icindekiler silinir)
+  const beg = {};
+  function begeni(d){
+    const id = idOf(d);
+    const k = beg[id] || (beg[id] = { say: 0, son: 0 });
+    k.say += Number(d.likeCount) || 1;
+    if (k.say < BEGENI_ESIK) return;
+    const simdi = Date.now();
+    if (simdi - k.son < BEGENI_BEKLE_MS) { k.say = 0; return; }
+    k.son = simdi; k.say = 0;
+    ekle(ad(d), "beğeni ile yumruk attı", GRI);
+  }
+  function takip(d){ ekle(ad(d), "takip ile yumruk attı", GRI); }
+
+  // ---- Olcek ----
   const sahne = document.getElementById("sahne"), kap = document.getElementById("kap");
   function olcekle(){
-    const o = yayin ? Math.min(innerWidth / 960, innerHeight / 420) : Math.min(innerWidth / 960, 1);
+    const o = yayin ? Math.min(innerWidth / 900, innerHeight / 230) : Math.min(innerWidth / 900, 1);
     sahne.style.transform = "scale(" + o + ")";
-    kap.style.width = (960 * o) + "px"; kap.style.height = (420 * o) + "px";
-    if (yayin) kap.style.marginTop = Math.max(0, (innerHeight - 420 * o) / 2) + "px";
+    kap.style.width = (900 * o) + "px"; kap.style.height = (230 * o) + "px";
+    if (yayin) kap.style.marginTop = Math.max(0, (innerHeight - 230 * o) / 2) + "px";
   }
   addEventListener("resize", olcekle); olcekle();
 
@@ -161,13 +160,16 @@
   function durumYaz(b, m){ durum.className = "durum" + (b ? " bagli" : ""); durum.lastChild.textContent = m; }
   function baglan(){
     let ws;
-    try { ws = new WebSocket("ws://localhost:21213/"); } catch (e) { durumYaz(false, "TikFinity'ye bağlanılamadı"); setTimeout(baglan, 5000); return; }
+    try { ws = new WebSocket("ws://localhost:21213/"); } catch (e) { setTimeout(baglan, 5000); return; }
     ws.onopen = () => durumYaz(true, "TikFinity bağlı");
     ws.onmessage = m => {
       try {
-        const j = JSON.parse(m.data);
-        if (j && j.event === "gift" && j.data && HAYRAN.includes(String(j.data.giftName || "").toLowerCase().trim()))
-          hayranGeldi(j.data.uniqueId || j.data.nickname, j.data.nickname, false);
+        const j = JSON.parse(m.data), d = j && j.data;
+        if (!d) return;
+        if (j.event === "gift") hediye(d);
+        else if (j.event === "like") begeni(d);
+        else if (j.event === "follow") takip(d);
+        else if (j.event === "social" && /follow/i.test(String(d.displayType || ""))) takip(d);
       } catch (e) {}
     };
     ws.onclose = () => { durumYaz(false, "TikFinity bağlı değil, tekrar deneniyor…"); setTimeout(baglan, 3000); };
@@ -175,10 +177,14 @@
   }
   baglan();
 
-  // ---- Test paneli ----
-  document.getElementById("dene").addEventListener("click", () => { const n = document.getElementById("isim").value.trim() || "test_hayran"; hayranGeldi(n, n, true); });
-  document.getElementById("mcTest").addEventListener("click", () => mcKomut("function parkur:test/baglanti"));
-  document.getElementById("sifirla").addEventListener("click", () => { gorulen = {}; try { localStorage.removeItem("hayran_v1"); } catch (e) {} });
+  // ---- Test ----
+  document.querySelectorAll(".panel button").forEach(b => b.addEventListener("click", () => {
+    const n = document.getElementById("tIsim").value.trim() || "ahmet123";
+    const u = { uniqueId: n, nickname: n };
+    if (b.dataset.t === "like") { beg[n] = { say: 0, son: 0 }; return begeni({ ...u, likeCount: 100 }); }
+    if (b.dataset.t === "follow") return takip(u);
+    hediye({ ...u, giftName: b.dataset.h, diamondCount: Number(b.dataset.j), repeatCount: Number(b.dataset.a || 1), giftType: 0, repeatEnd: true });
+  }));
 }
 </script>
 </body>
