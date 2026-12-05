@@ -154,12 +154,12 @@
   function fotoOf(d){ return (d && (d.profilePictureUrl || (d.userDetails && d.userDetails.profilePictureUrls && d.userDetails.profilePictureUrls[0]))) || ""; }
   function idOf(d){ return (d && (d.uniqueId || d.userId || d.nickname)) || "?"; }
 
-  // Yumruklar acik mi? Oyundaki gibi: her Donut acar/kapatir (2 sn icinde ikincisi sayilmaz).
+  // Yumruklar acik mi? Oyundaki gibi: her Donut acar/kapatir (5 sn icinde ikincisi sayilmaz, kombo yanlislikla geri kapatmasin).
   // Sayfa acildiginda ACIK kabul edilir: yayina yumruklar acikken basla.
   let oklar = true, sonDonut = 0;
   function donut(d){
     const simdi = Date.now();
-    if (simdi - sonDonut < 2000) return;
+    if (simdi - sonDonut < 5000) return;
     sonDonut = simdi;
     oklar = !oklar;
     ekle(ad(d), oklar ? "hediye ile yumrukları AÇTI" : "hediye ile yumrukları KAPATTI", oklar ? YESIL : KIRMIZI, fotoOf(d), "donut");
